@@ -116,25 +116,21 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 @media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--bg);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-dialog.talk{border:0;padding:0;border-radius:12px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008;border-top:4px solid var(--kum)}
-dialog.talk::backdrop{background:#15100ecc;backdrop-filter:blur(3px)}
-.talk form{padding:28px clamp(20px,4vw,32px) 24px;display:grid;gap:14px}
-.talk h2{font-size:clamp(26px,3vw,32px)}
-.talk .sub{color:var(--mute);font-size:15px;margin-top:-4px}
-.talk label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.talk input,.talk select,.talk textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;width:100%}
-.talk textarea{min-height:92px;resize:vertical}
-.talk input:focus,.talk select:focus,.talk textarea:focus{outline:2px solid var(--hal);outline-offset:1px;border-color:transparent}
-.talk .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-@media(max-width:520px){.talk .row{grid-template-columns:minmax(0,1fr)}}
-.talk .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
-.talk button.btn{border:0;cursor:pointer;font-family:inherit}
-.talk .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer;border-radius:6px}
-.talk .x:hover{color:var(--ink)}
-.talk .alt{font-size:14px;color:var(--mute)}
-.talk .alt button{font:inherit;color:var(--kum);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#0b0807b3;backdrop-filter:blur(3px)}
+dialog form{padding:28px 28px 24px;display:grid;gap:14px}
+dialog h2{font-size:30px}
+dialog .sub{color:var(--mute);font-size:15px;margin-top:-4px}
+dialog label{display:grid;gap:6px;font-size:14px;font-weight:600}
+dialog input,dialog textarea,dialog select{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+dialog input:focus,dialog textarea:focus,dialog select:focus{outline:2px solid var(--hal);outline-offset:1px}
+dialog .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+dialog .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:26px;cursor:pointer;border-radius:8px}
+dialog .fine{font-size:13px;color:var(--mute)}
+@media(max-width:520px){dialog .row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -143,7 +139,7 @@ dialog.talk::backdrop{background:#15100ecc;backdrop-filter:blur(3px)}
  <div class="wrap">
   <a class="logo" href="#top"><i></i>Kathā Studios</a>
   <div class="links"><a href="#work">Work</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
-  <a class="btn wa" href="#contact">Talk to us</a>
+  <a class="btn wa js-talk" href="#contact">Talk to us</a>
  </div>
 </nav>
 
@@ -239,34 +235,32 @@ dialog.talk::backdrop{background:#15100ecc;backdrop-filter:blur(3px)}
  </div>
 </section>
 
-
-<dialog class="talk" id="talk" aria-labelledby="talk-h">
- <form method="dialog" id="talk-form">
-  <button class="x" type="button" value="close" aria-label="Close" data-close>&times;</button>
-  <h2 id="talk-h">Talk to us</h2>
-  <p class="sub">Tell us a little. We will make 2 sample ads for your offer.</p>
-  <div class="row">
-   <label>Your name<input name="name" autocomplete="name" required></label>
-   <label>Brand or app<input name="brand" autocomplete="organization" required></label>
-  </div>
-  <div class="row">
-   <label>What you sell<select name="kind"><option>Puja or chadhava service</option><option>Puja or astrology app</option><option>Devotional product</option><option>Devotional tech</option><option>Temple</option><option>Something else</option></select></label>
-   <label>Language(s)<input name="lang" placeholder="Hindi, Telugu, ..."></label>
-  </div>
-  <label>Phone or WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel"></label>
-  <label>The offer or puja you want ads for<textarea name="msg" placeholder="For example: Mahashivratri Rudrabhishek booking, starts 10 Feb"></textarea></label>
-  <div class="acts">
-   <button class="btn wa" type="submit">Send by email</button>
-   <span class="alt">or write to <span class="js-mail-text">kadha2399@gmail.com</span> · <button type="button" id="talk-copy">copy</button></span>
-  </div>
- </form>
-</dialog>
-
 <footer class="band" style="padding-block:0 32px">
  <div class="wrap">
   <span>Kathā Studios · VEnable AI Solutions LLP</span>
  </div>
 </footer>
+
+<dialog id="talk" aria-labelledby="talk-h">
+ <form id="talk-f" method="dialog">
+  <button type="button" class="x" id="talk-x" aria-label="Close">×</button>
+  <h2 id="talk-h">Talk to us</h2>
+  <p class="sub">Tell us a little about your brand. We'll reply with 2 sample ad ideas for it.</p>
+  <div class="row">
+   <label for="t-name">Your name<input id="t-name" name="name" autocomplete="name" required></label>
+   <label for="t-brand">Brand<input id="t-brand" name="brand" autocomplete="organization" required></label>
+  </div>
+  <label for="t-kind">What you sell<select id="t-kind" name="kind">
+   <option>Puja or chadhava service</option><option>Puja or astrology app</option><option>Devotional product</option><option>Devotional tech</option><option>Temple</option><option>Something else</option>
+  </select></label>
+  <label for="t-msg">The puja, product or offer you want ads for<textarea id="t-msg" name="msg" rows="3"></textarea></label>
+  <label for="t-lang">Languages<input id="t-lang" name="lang" placeholder="Hindi, Telugu, English"></label>
+  <div class="btns">
+   <button type="submit" class="btn wa" id="t-send" style="border:0;cursor:pointer">Send by email</button>
+   <span class="fine">Opens your email app with this filled in. Or write to <b class="js-mail-text">kadha2399@gmail.com</b></span>
+  </div>
+ </form>
+</dialog>
 
 <script>
 {
@@ -308,17 +302,15 @@ if(matchMedia("(prefers-reduced-motion: reduce)").matches)for(const x of documen
 
 for(const a of document.querySelectorAll(".js-mail"))a.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Ads for our brand");
 for(const t of document.querySelectorAll(".js-mail-text"))t.textContent=EMAIL;
-const dlg=document.getElementById("talk"),tf=document.getElementById("talk-form");
-if(dlg&&dlg.showModal){
- for(const a of document.querySelectorAll('a[href="#contact"].btn,.js-mail'))a.addEventListener("click",e=>{e.preventDefault();dlg.showModal();tf.elements.name.focus();});
- dlg.querySelector("[data-close]").addEventListener("click",()=>dlg.close());
- dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
- tf.addEventListener("submit",e=>{e.preventDefault();const f=tf.elements;
-  const body=["Name: "+f.name.value,"Brand: "+f.brand.value,"We sell: "+f.kind.value,"Language(s): "+f.lang.value,"Phone: "+f.phone.value,"","Offer: "+f.msg.value].join("\n");
-  location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("2 sample ads for "+f.brand.value)+"&body="+encodeURIComponent(body);
-  dlg.close();});
- document.getElementById("talk-copy").addEventListener("click",e=>{navigator.clipboard&&navigator.clipboard.writeText(EMAIL).then(()=>{e.target.textContent="copied";setTimeout(()=>e.target.textContent="copy",1600);});});
-}
+const dlg=document.getElementById("talk"),tf=document.getElementById("talk-f");
+for(const a of document.querySelectorAll(".js-talk,.js-mail")){a.addEventListener("click",e=>{if(!dlg.showModal)return;e.preventDefault();dlg.showModal();document.getElementById("t-name").focus();});}
+document.getElementById("talk-x").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+tf.addEventListener("submit",e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const body=`Name: ${v("t-name")}\nBrand: ${v("t-brand")}\nWhat we sell: ${v("t-kind")}\nAds for: ${v("t-msg")}\nLanguages: ${v("t-lang")}\n`;
+ location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("2 sample ads for "+(v("t-brand")||"our brand"))+"&body="+encodeURIComponent(body);
+ dlg.close();});
 
 }
 </script>
