@@ -250,14 +250,16 @@ dialog .fine{font-size:13px;color:var(--mute)}
    <label for="t-name">Your name<input id="t-name" name="name" autocomplete="name" required></label>
    <label for="t-brand">Brand<input id="t-brand" name="brand" autocomplete="organization" required></label>
   </div>
+  <label for="t-contact">Your email or WhatsApp number<input id="t-contact" name="contact" autocomplete="email" required placeholder="So we can send you the samples"></label>
   <label for="t-kind">What you sell<select id="t-kind" name="kind">
    <option>Puja or chadhava service</option><option>Puja or astrology app</option><option>Devotional product</option><option>Devotional tech</option><option>Temple</option><option>Something else</option>
   </select></label>
   <label for="t-msg">The puja, product or offer you want ads for<textarea id="t-msg" name="msg" rows="3"></textarea></label>
   <label for="t-lang">Languages<input id="t-lang" name="lang" placeholder="Hindi, Telugu, English"></label>
+  <input type="text" name="_honey" id="t-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <div class="btns">
-   <button type="submit" class="btn wa" id="t-send" style="border:0;cursor:pointer">Send by email</button>
-   <span class="fine">Opens your email app with this filled in. Or write to <b class="js-mail-text">kadha2399@gmail.com</b></span>
+   <button type="submit" class="btn wa" id="t-send" style="border:0;cursor:pointer">Send</button>
+   <span class="fine" id="t-status" role="status">Or write to <b class="js-mail-text">kadha2399@gmail.com</b></span>
   </div>
  </form>
 </dialog>
@@ -306,11 +308,22 @@ const dlg=document.getElementById("talk"),tf=document.getElementById("talk-f");
 for(const a of document.querySelectorAll(".js-talk,.js-mail")){a.addEventListener("click",e=>{if(!dlg.showModal)return;e.preventDefault();dlg.showModal();document.getElementById("t-name").focus();});}
 document.getElementById("talk-x").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
-tf.addEventListener("submit",e=>{e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
- const body=`Name: ${v("t-name")}\nBrand: ${v("t-brand")}\nWhat we sell: ${v("t-kind")}\nAds for: ${v("t-msg")}\nLanguages: ${v("t-lang")}\n`;
- location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("2 sample ads for "+(v("t-brand")||"our brand"))+"&body="+encodeURIComponent(body);
- dlg.close();});
+tf.addEventListener("submit",async e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim(),btn=document.getElementById("t-send"),st=document.getElementById("t-status");
+ if(v("t-hp"))return;
+ const data={"Name":v("t-name"),"Brand":v("t-brand"),"Email or WhatsApp":v("t-contact"),"What they sell":v("t-kind"),"Ads for":v("t-msg"),"Languages":v("t-lang"),
+  _subject:"Website: 2 sample ads for "+(v("t-brand")||"a brand"),_template:"table",_captcha:"false"};
+ if(v("t-contact").includes("@"))data._replyto=v("t-contact");
+ btn.disabled=true;btn.textContent="Sending...";
+ try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"send failed");
+  tf.querySelectorAll("label,.row,.sub").forEach(x=>x.hidden=true);btn.hidden=true;
+  document.getElementById("talk-h").textContent="Thank you";
+  st.innerHTML="We got your details. We will write to you soon with 2 sample ads.";st.style.fontSize="16px";
+ }catch(err){btn.disabled=false;btn.textContent="Send";
+  st.innerHTML='Could not send. Please write to <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>.';}
+});
 
 }
 </script>
