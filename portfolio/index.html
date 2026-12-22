@@ -32,8 +32,6 @@ p{margin:0}
 .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3.5vw,44px)}
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-top:clamp(28px,3.5vw,44px)}
 .pair>p{color:var(--mute);font-size:15.5px;margin:6px 0 18px;min-height:4.7em}
-.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
-.side p{color:var(--mute);font-size:17px;margin-top:16px;max-width:30em}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .ad{align-self:start;appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;display:block;width:100%}
 .ad .pic{display:block;position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:9/16}
@@ -58,7 +56,7 @@ dialog::backdrop{background:#0b0807}
 .ctl button{min-height:46px;padding:0 18px;border-radius:6px;border:1px solid #5a4b43;background:none;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
 .ctl button:hover{background:#2a211d}
 @media(max-width:900px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.head,.pairs,.side{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.pair>p{min-height:0}
+@media(max-width:760px){.head,.pairs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.pair>p{min-height:0}
  .stage{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:12px}.stage video{height:auto;max-height:calc(100dvh - 210px)}.stage h2{font-size:22px}.stage p{display:none}.ctl{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ad img{transition:none}}
 </style>
@@ -69,7 +67,7 @@ dialog::backdrop{background:#0b0807}
   <div class="logo"><i></i>Kathā Studios</div>
   <div class="head">
    <h1>Product ads that play like a scene from home.</h1>
-   <p>AI-generated actors, with the brand's own product and footage cut in. Each ad opens on a person with a problem or a joke, then puts the product in their hands.</p>
+   <p>AI-generated actors and the real product. Each ad opens on a person with a problem or a joke, then puts the product in their hands.</p>
   </div>
   <div class="row" id="product"></div>
  </div>
@@ -87,10 +85,11 @@ dialog::backdrop{background:#0b0807}
 
 <section class="band dark" id="languages">
  <div class="wrap">
-  <div class="side">
-   <div><h2>Same ad, two languages</h2><p>One presenter ad, with the voice and all the on-screen text made again for the second language.</p></div>
-   <div class="two" id="lang"></div>
+  <div class="head">
+   <h2>Same ad, two languages</h2>
+   <p>For a new language we can re-voice the ad, or cast and stage it again so it feels local.</p>
   </div>
+  <div class="pairs" id="lang"></div>
  </div>
 </section>
 
@@ -118,7 +117,7 @@ dialog::backdrop{background:#0b0807}
 {
 // file, title, small line, what to notice
 const A={
- "one-tablet":["One glass, one tablet","Concept ad · Hinglish · 24 s","Opens on the tablet drop, then the mess it saves her from."],
+ "one-tablet":["One glass, one tablet","Hinglish · 24 s","Opens on the tablet drop, then the mess it saves her from."],
  chai:["The tea goes cold","Hindi · 41 s","A husband forgets his tea. His wife takes the product to see why, and now he is the one waiting."],
  neighbour:["The nosy neighbour","Hindi · 43 s","A neighbour spots something odd through the window, comes to investigate, and wants one for herself."],
  park:["Mothers compare notes","Hindi · 40 s","Three mothers argue about one boy: does he roam or does he study? Ends on the sale offer."],
@@ -128,19 +127,21 @@ const A={
  "chai-open-b":["Opening B: the product","First 9 s","Starts on the husband, product already on, tea going cold."],
  "neighbour-open-a":["Opening A: the gossip","First 9 s","Starts in the street with the neighbour spreading the news."],
  "neighbour-open-b":["Opening B: the peek","First 9 s","Starts inside, product in view, neighbour at the window."],
+ "family-hindi":["Hindi","47 s","The Hindi original."],
+ "family-telugu":["Telugu","46 s","New cast, new home and new lines, written for a Telugu family."],
  "presenter-english":["English","45 s","A presenter speaks to camera, with real-life scenes between."],
  "presenter-telugu":["Telugu","45 s","The same ad with Telugu voice and on-screen text."]
 };
 const P={
  open:[["The tea goes cold","One starts on the complaint. The other puts the product on screen from the first frame.",["chai-open-a","chai-open-b"]],
        ["The nosy neighbour","One starts with the gossip in the street. The other starts with what she saw.",["neighbour-open-a","neighbour-open-b"]]],
- lang:["presenter-english","presenter-telugu"]
+ lang:[["Family ad, cast again","A new family, home and jokes for Telugu, not a dub of the Hindi ad.",["family-hindi","family-telugu"]],
+       ["Presenter ad, re-voiced","The same scenes, with the voice and all the on-screen text changed. The quicker way to add a language.",["presenter-english","presenter-telugu"]]]
 };
 const $=i=>document.getElementById(i),order=[];
 const tile=k=>{order.push(k);const a=A[k];return `<button type="button" class="ad" data-k="${k}"><span class="pic"><img src="v/${k}.jpg" alt="" width="540" height="960"><span class="go">Play</span></span><b>${a[0]}</b><small>${a[1]}</small></button>`};
 $("product").innerHTML=["one-tablet","chai","neighbour","park","exam","test"].map(tile).join("");
-$("open").innerHTML=P.open.map(p=>`<div class="pair"><h3>${p[0]}</h3><p>${p[1]}</p><div class="two">${p[2].map(tile).join("")}</div></div>`).join("");
-$("lang").innerHTML=P.lang.map(tile).join("");
+for(const s of ["open","lang"])$(s).innerHTML=P[s].map(p=>`<div class="pair"><h3>${p[0]}</h3><p>${p[1]}</p><div class="two">${p[2].map(tile).join("")}</div></div>`).join("");
 const d=$("dlg"),v=$("d-v");let cur=0;
 const show=i=>{cur=(i+order.length)%order.length;const k=order[cur],a=A[k];v.poster=`v/${k}.jpg`;v.src=`v/${k}.mp4`;$("d-t").textContent=a[0];$("d-p").textContent=a[2];v.play().catch(()=>{})};
 document.addEventListener("click",e=>{const b=e.target.closest(".ad");if(b){d.showModal();show(order.indexOf(b.dataset.k));}});
