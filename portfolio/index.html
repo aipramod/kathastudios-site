@@ -45,6 +45,9 @@ p{margin:0}
 .say{margin:0 0 clamp(52px,6vw,88px);padding-bottom:clamp(44px,5vw,72px);border-bottom:1px solid var(--line)}
 .say blockquote{margin:0;font:500 clamp(26px,3.4vw,44px)/1.2 Fraunces,Georgia,serif;max-width:22em;text-wrap:balance}
 .say figcaption{color:var(--mute);margin-top:18px}
+.flow{list-style:none;counter-reset:f;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px}
+.flow li{counter-increment:f;border-top:2px solid var(--kum);padding-top:12px}.flow li::before{content:counter(f);font:500 24px/1 Fraunces,Georgia,serif;color:var(--kum)}
+.flow b,.flow span{display:block}.flow b{font-weight:600;margin-top:6px}.flow span{color:var(--mute);font-size:15px;line-height:1.45;margin-top:3px}
 .hooks,.film{max-width:760px}.film{max-width:500px}
 .ad.bd .pic{aspect-ratio:752/1710;background:#f6f3eb;border:1px solid var(--line)}
 .ad.wide .pic{aspect-ratio:16/9}
@@ -77,7 +80,8 @@ dialog::backdrop{background:#0b0807}
 .ctl button{min-height:46px;padding:0 18px;border-radius:6px;border:1px solid #5a4b43;background:none;color:inherit;font:600 15px Inter,sans-serif;cursor:pointer}
 .ctl button:hover{background:#2a211d}
 @media(max-width:900px){.row,.split .grp+.grp .row{--n:3}}
-@media(max-width:760px){.head,.split{grid-template-columns:minmax(0,1fr)}.row,.split .row,.split .grp+.grp .row{--n:2;gap:22px 14px}.row{--n:2!important}.row.hooks{--n:3!important;gap:10px}.row.boards{--n:1!important}.boards .bd .pic{aspect-ratio:1488/863}.split{gap:44px}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.head,.split{grid-template-columns:minmax(0,1fr)}.row,.split .row,.split .grp+.grp .row{--n:2;gap:22px 14px}.row{--n:2!important}.row.hooks{--n:3!important;gap:10px}.row.boards{--n:1!important}.boards .bd .pic{aspect-ratio:1488/863}.split{gap:44px}
  .stage{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:12px}.stage video{height:auto;max-height:calc(100dvh - 210px)}.stage h2{font-size:22px}.stage p{display:none}.ctl{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ad img{transition:none}}
 </style>
@@ -85,7 +89,7 @@ dialog::backdrop{background:#0b0807}
 <body>
 <header class="band dark" id="ads">
  <div class="wrap">
-  <div class="bar"><div class="logo"><i></i>Kathā Studios</div><nav><a href="#ads">Ads</a><a href="#how">How we work</a><a href="#comedy">Comedy and more</a><a href="#films">Story films</a></nav></div>
+  <div class="bar"><div class="logo"><i></i>Kathā Studios</div><nav><a href="#ads">Ads</a><a href="#how">How we work</a><a href="#say">What clients say</a><a href="#comedy">Comedy and more</a><a href="#films">Story films</a></nav></div>
   <div class="head">
    <h1>Ads that play like a scene from home.</h1>
    <p>AI-generated actors and the real product. Each ad opens on a person with a problem or a joke, then puts the product in their hands.</p>
@@ -97,8 +101,9 @@ dialog::backdrop{background:#0b0807}
 <section class="band" id="how">
  <div class="wrap">
   <h2>How we work</h2>
+  <ol class="flow"><li><b>Your goal</b><span>Who you want to reach, and what the ad must do.</span></li><li><b>Study</b><span>Your product, your ads and what competitors run.</span></li><li><b>Hooks</b><span>Several openings to choose from.</span></li><li><b>Storyboards</b><span>Two or three stories. You pick one.</span></li><li><b>First cut</b><span>You watch it and give notes.</span></li><li><b>Final ad</b><span>Plus more openings and languages.</span></li><li><b>Learn</b><span>Your results plan the next ads.</span></li></ol>
   <div class="step">
-   <h3>1. We write several hooks</h3>
+   <h3>Hooks: several ways in</h3>
    <p>The first two seconds decide the ad, so one product gets more than one way in. These are three openings for the same drink ad.</p>
    <div class="row hooks" style="--n:3">
     <div class="shot"><img src="v/hook-A.jpg" alt="Woman grimacing at a glass of karela juice" width="540" height="960"><b>The bad taste</b><small>“Karela juice, day 1.”</small></div>
@@ -107,12 +112,12 @@ dialog::backdrop{background:#0b0807}
    </div>
   </div>
   <div class="step">
-   <h3>2. You see several storyboards</h3>
+   <h3>Storyboards: you see several</h3>
    <p>Each story comes as pictures with timing, dialogue and on-screen text, so you can judge it before we make anything. You pick the one to make.</p>
    <div class="row boards" style="--n:3" id="g-boards"></div>
   </div>
   <div class="step">
-   <h3>3. The board you pick becomes the film</h3>
+   <h3>The board you pick becomes the film</h3>
    <p>We make a first cut, you send changes, and we deliver the final.</p>
    <div class="row film" style="--n:2">
     <div class="shot"><img src="v/frame-mothers.jpg" alt="Storyboard frame of three mothers at a school gate" width="540" height="960"><b>Storyboard frame</b><small>What you approve</small></div>
@@ -124,7 +129,7 @@ dialog::backdrop{background:#0b0807}
 
 <section class="band dark" id="comedy">
  <div class="wrap">
-  <figure class="say"><blockquote>“The AI quality came out very good. <span style="font-family:Georgia,serif">Kathā</span>’s films don’t look AI.”</blockquote><figcaption>Harshit, Durlabh Darshan</figcaption></figure>
+  <figure class="say" id="say"><blockquote>“The AI quality came out very good. <span style="font-family:Georgia,serif">Kathā</span>’s films don’t look AI.”</blockquote><figcaption>Harshit, Durlabh Darshan</figcaption></figure>
   <div class="grp"><h2>Family comedy</h2><div class="row" style="--n:5" id="g-comedy"></div></div>
   <div class="split">
    <div class="grp"><h2>Emotional</h2><div class="row" id="g-emotional"></div></div>
