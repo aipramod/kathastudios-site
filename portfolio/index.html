@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Selected ads · Kathā Studios</title>
-<meta name="claude:search" content="Selected work page of Kathā Studios: vertical AI-generated video ads for products and services in Hindi, Telugu and English. Visitors open full ads in a large player, compare two openings of the same ad and two language versions side by side. Ivory page with a dark brown first screen, kumkum red accents and serif headlines.">
-<meta name="description" content="Full video ads by Kathā Studios: product ads set at home, two openings of the same ad, and language versions made for each audience.">
+<meta name="description" content="Product ads by Kathā Studios, set at home, and how we make them: hooks, storyboards, first cut, final.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%23f4b400%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27%23c1121f%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +28,7 @@ p{margin:0}
 .logo i{width:9px;height:9px;border-radius:50%;background:var(--kum);box-shadow:0 0 0 3px #15100e,0 0 0 4px var(--hal)}
 .head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px 56px;align-items:end}
 .head p{color:var(--mute);font-size:17px;max-width:36em}
-.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3.5vw,44px)}
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3.5vw,44px)}
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-top:clamp(28px,3.5vw,44px)}
 .pair>p{color:var(--mute);font-size:15.5px;margin:6px 0 18px;min-height:4.7em}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -73,33 +72,13 @@ dialog::backdrop{background:#0b0807}
  </div>
 </header>
 
-<section class="band" id="openings">
- <div class="wrap">
-  <div class="head">
-   <h2>Same ad, two openings</h2>
-   <p>The first seconds decide the ad, so we write more than one way in. These are the first 9 seconds of two cuts of the same ad.</p>
-  </div>
-  <div class="pairs" id="open"></div>
- </div>
-</section>
-
-<section class="band dark" id="languages">
- <div class="wrap">
-  <div class="head">
-   <h2>Same ad, two languages</h2>
-   <p>For a new language we can re-voice the ad, or cast and stage it again so it feels local.</p>
-  </div>
-  <div class="pairs" id="lang"></div>
- </div>
-</section>
-
 <footer class="band">
  <div class="wrap">
   <div class="end">
    <div><h2>Tell us the product and the languages.</h2><p>We send the hooks and script first. The first cut follows in 1 to 2 days once the script is agreed.</p></div>
    <a href="mailto:kadha2399@gmail.com">kadha2399@gmail.com</a>
   </div>
-  <p class="fine">Kathā Studios · VEnable AI Solutions LLP</p>
+  <p class="fine">Kathā Studios</p>
  </div>
 </footer>
 
@@ -123,25 +102,11 @@ const A={
  park:["Mothers compare notes","Hindi · 40 s","Three mothers argue about one boy: does he roam or does he study? Ends on the sale offer."],
  exam:["Exam first, trip later","Hindi · 47 s","A boy wants a trip, his parents want marks. One box settles it. Ends on the sale offer."],
  test:["The night before the test","Hindi · 38 s","A boy prays for help with his science test, and his mother has a better idea."],
- "chai-open-a":["Opening A: her complaint","First 9 s","Starts on the wife, heating the tea for the third time."],
- "chai-open-b":["Opening B: the product","First 9 s","Starts on the husband, product already on, tea going cold."],
- "neighbour-open-a":["Opening A: the gossip","First 9 s","Starts in the street with the neighbour spreading the news."],
- "neighbour-open-b":["Opening B: the peek","First 9 s","Starts inside, product in view, neighbour at the window."],
- "family-hindi":["Hindi","47 s","The Hindi original."],
- "family-telugu":["Telugu","46 s","New cast, new home and new lines, written for a Telugu family."],
- "presenter-english":["English","45 s","A presenter speaks to camera, with real-life scenes between."],
- "presenter-telugu":["Telugu","45 s","The same ad with Telugu voice and on-screen text."]
-};
-const P={
- open:[["The tea goes cold","One starts on the complaint. The other puts the product on screen from the first frame.",["chai-open-a","chai-open-b"]],
-       ["The nosy neighbour","One starts with the gossip in the street. The other starts with what she saw.",["neighbour-open-a","neighbour-open-b"]]],
- lang:[["Family ad, cast again","A new family, home and jokes for Telugu, not a dub of the Hindi ad.",["family-hindi","family-telugu"]],
-       ["Presenter ad, re-voiced","The same scenes, with the voice and all the on-screen text changed. The quicker way to add a language.",["presenter-english","presenter-telugu"]]]
+ "family-telugu":["Kids say no to the temple","Telugu · 46 s","A boy would rather stay home than visit the temple, until the temple comes to him."]
 };
 const $=i=>document.getElementById(i),order=[];
 const tile=k=>{order.push(k);const a=A[k];return `<button type="button" class="ad" data-k="${k}"><span class="pic"><img src="v/${k}.jpg" alt="" width="540" height="960"><span class="go">Play</span></span><b>${a[0]}</b><small>${a[1]}</small></button>`};
-$("product").innerHTML=["one-tablet","chai","neighbour","park","exam","test"].map(tile).join("");
-for(const s of ["open","lang"])$(s).innerHTML=P[s].map(p=>`<div class="pair"><h3>${p[0]}</h3><p>${p[1]}</p><div class="two">${p[2].map(tile).join("")}</div></div>`).join("");
+$("product").innerHTML=["one-tablet","chai","neighbour","park","exam","test","family-telugu"].map(tile).join("");
 const d=$("dlg"),v=$("d-v");let cur=0;
 const show=i=>{cur=(i+order.length)%order.length;const k=order[cur],a=A[k];v.poster=`v/${k}.jpg`;v.src=`v/${k}.mp4`;$("d-t").textContent=a[0];$("d-p").textContent=a[2];v.play().catch(()=>{})};
 document.addEventListener("click",e=>{const b=e.target.closest(".ad");if(b){d.showModal();show(order.indexOf(b.dataset.k));}});
