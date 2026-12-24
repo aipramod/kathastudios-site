@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kathā Studios: AI ad film and content generation studio</title>
-<meta name="description" content="Kathā Studios is an AI ad film and content generation studio. Stories rooted in Indian culture.">
+<meta name="description" content="Kathā Studios is an AI ad film and content generation studio. Stories rooted in our culture.">
 <meta property="og:title" content="Kathā Studios">
-<meta property="og:description" content="AI ad film and content generation studio. Stories rooted in Indian culture.">
+<meta property="og:description" content="AI ad film and content generation studio. Stories rooted in our culture.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kathastudios.co/">
-<meta property="og:image" content="https://www.kathastudios.co/home/share-2.jpg">
+<meta property="og:image" content="https://www.kathastudios.co/home/share-3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14060a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8952c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23a3121c'/%3E%3C/svg%3E">
@@ -29,7 +29,9 @@ h1,h2{font-weight:300;letter-spacing:-.03em;text-wrap:balance}
 .sc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--g)}
 /* opening: a sky wheel rising like the sun */
 .open{--d:max(104svh,62vw);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(20px,3vw,36px) var(--pad);background:radial-gradient(75vw 70svh at 50% 100%,#7a1f22,#3a0d16 48%,var(--g) 100%)}
-.open .brand{align-self:flex-start}
+.top{align-self:stretch;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.btn{font:400 17px/1 Outfit,system-ui,sans-serif;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:var(--br);color:#23090d;cursor:pointer}.btn:hover{background:#efd3a0}.btn:disabled{opacity:.6}.btn.big{font-size:20px;min-height:56px;padding:0 34px}
+:focus-visible{outline:2px solid var(--br);outline-offset:3px}
 h1{font-size:clamp(38px,5.7vw,94px);line-height:1.02;max-width:13em;margin-top:clamp(28px,6.5svh,76px);position:relative;z-index:2}
 .line{position:relative;z-index:2;margin-top:clamp(14px,2.2svh,24px);font-size:clamp(21px,2.3vw,36px);font-weight:300;color:var(--br)}
 .wheel{position:absolute;left:50%;top:calc(100svh - var(--d)*.44);width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2)}
@@ -39,8 +41,8 @@ h1{font-size:clamp(38px,5.7vw,94px);line-height:1.02;max-width:13em;margin-top:c
 .wheel div:nth-child(even)::before{animation-direction:reverse}
 @keyframes turn{to{transform:rotate(360deg)}}
 /* films */
-.film::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,#14060ad9)}
-.film h2{position:absolute;z-index:1;left:var(--pad);bottom:clamp(24px,5svh,56px);font-size:clamp(34px,5vw,80px);line-height:1}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(#14060ad9,transparent 40%)}
+.film h2{position:absolute;z-index:1;left:var(--pad);top:clamp(22px,4.5svh,52px);font-size:clamp(34px,5vw,80px);line-height:1}
 .film img{object-position:var(--x,50%) 50%}
 /* puja */
 .puja{position:relative;background:var(--g)}
@@ -58,29 +60,92 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:cla
 .film img{object-position:var(--m,var(--x,50%)) 50%}
 .river{height:86svh}.pair{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:14px;padding:0;margin:auto;width:min(540px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;background:#2a0c13;color:var(--ink);box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#0b0305d9}
+dialog form{position:relative;padding:28px clamp(20px,5vw,32px);display:grid;gap:16px}
+dialog h2{font-size:34px;line-height:1.1}
+dialog .sub{color:#dcc8bb;margin-top:-8px}
+dialog label{display:grid;gap:6px;font-size:15px;font-weight:400}
+dialog input,dialog textarea,dialog select{font:300 16px Outfit,system-ui,sans-serif;padding:11px 12px;border:1px solid #7d4a4a;border-radius:8px;background:#1a070c;color:var(--ink);width:100%;min-width:0}
+dialog ::placeholder{color:#b39a90}
+dialog .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+dialog .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:28px;cursor:pointer}
+#t-status{font-size:15px;color:#dcc8bb}#t-status a{color:var(--br)}
+@media(max-width:480px){dialog .two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header class="sc open">
-  <div class="brand"><i></i>Kathā Studios</div>
+  <div class="top"><div class="brand"><i></i>Kathā Studios</div><button type="button" class="btn js-talk">Talk to us</button></div>
   <h1>AI ad film and content generation studio</h1>
-  <p class="line">Stories rooted in Indian culture</p>
+  <p class="line">Stories rooted in our culture</p>
   <div class="wheel" aria-hidden="true"><div style="--k:1;--t:260s"></div><div style="--k:.806;--t:180s"></div><div style="--k:.508;--t:120s"></div><div style="--k:.303;--t:90s"></div></div>
 </header>
 <main>
-  <section class="sc film" style="--x:72%;--m:82%"><img src="home/bride.webp" alt="A bride in a Kanjeevaram sari and temple jewellery, jasmine in her hair"><h2>Jewellery</h2></section>
+  <section class="sc film" style="--x:72%;--m:100%"><img src="home/bride.webp" alt="A bride in a Kanjeevaram sari and temple jewellery, jasmine in her hair"><h2>Jewellery</h2></section>
   <section class="sc film" style="--x:50%;--m:46%"><img src="home/ubtan.webp" alt="Hennaed hands grinding sandalwood beside saffron, haldi and kumkum" loading="lazy"><h2>Beauty</h2></section>
   <section class="sc film" style="--x:60%;--m:64%"><img src="home/festival.webp" alt="A woman lighting diyas around a flower rangoli on Diwali" loading="lazy"><h2>Festivals</h2></section>
   <section class="sc film" style="--x:60%;--m:70%"><img src="home/epic.webp" alt="Hanuman flying through storm clouds with the mountain on his palm" loading="lazy"><h2>Epics</h2></section>
   <section class="sc film" style="--x:70%;--m:78%"><img src="home/veranda.webp" alt="A grandmother tying jasmine into her granddaughter's braid on a veranda" loading="lazy"><h2>Everyday life</h2></section>
+  <section class="sc film" style="--x:80%;--m:70%"><img src="home/jyotish.webp" alt="A jyotishi placing cowrie shells on a kundli by lamplight, under the night sky" loading="lazy"><h2>Astrology</h2></section>
   <section class="puja">
     <div class="river"><img src="home/river.webp" alt="Diyas floating on the Ganga before dawn" loading="lazy"><h2>And puja, close to our heart</h2></div>
     <div class="pair">
       <figure><img src="home/aarti.webp" alt="Aarti with a brass lamp and bell by the river" loading="lazy"></figure>
       <figure><img src="home/offering.webp" alt="Hands offering hibiscus and marigold on a copper plate" loading="lazy"></figure>
     </div>
-    <footer><div class="brand"><i></i>Kathā Studios</div></footer>
+    <footer><div class="brand"><i></i>Kathā Studios</div><button type="button" class="btn big js-talk">Talk to us</button></footer>
   </section>
 </main>
+<dialog id="talk" aria-labelledby="talk-h">
+ <form id="talk-f" method="dialog">
+  <button type="button" class="x" id="talk-x" aria-label="Close">×</button>
+  <h2 id="talk-h">Talk to us</h2>
+  <p class="sub">Tell us a little about your brand. We'll reply with 2 sample ad ideas for it.</p>
+  <div class="two">
+   <label for="t-name">Your name<input id="t-name" name="name" autocomplete="name" required></label>
+   <label for="t-brand">Brand<input id="t-brand" name="brand" autocomplete="organization" required></label>
+  </div>
+  <label for="t-contact">Your email or WhatsApp number<input id="t-contact" name="contact" autocomplete="email" required placeholder="So we can send you the samples"></label>
+  <label for="t-kind">What you sell<select id="t-kind" name="kind">
+   <option>Puja or chadhava service</option><option>Puja or astrology app</option><option>Devotional product</option><option>Devotional tech</option><option>Temple</option><option>Jewellery</option><option>Beauty or wellness</option><option>Something else</option>
+  </select></label>
+  <label for="t-msg">The puja, product or offer you want ads for<textarea id="t-msg" name="msg" rows="3"></textarea></label>
+  <label for="t-lang">Languages<input id="t-lang" name="lang" placeholder="Hindi, Telugu, English"></label>
+  <input type="text" name="_honey" id="t-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <div class="btns">
+   <button type="submit" class="btn" id="t-send">Send</button>
+   <span id="t-status" role="status">Or write to <a href="mailto:kadha2399@gmail.com">kadha2399@gmail.com</a></span>
+  </div>
+ </form>
+</dialog>
+<script>
+{
+// Enquiries go to this address.
+const EMAIL="kadha2399@gmail.com";
+const dlg=document.getElementById("talk"),tf=document.getElementById("talk-f");
+for(const a of document.querySelectorAll(".js-talk")){a.addEventListener("click",e=>{if(!dlg.showModal)return;e.preventDefault();dlg.showModal();document.getElementById("t-name").focus();});}
+document.getElementById("talk-x").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+tf.addEventListener("submit",async e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim(),btn=document.getElementById("t-send"),st=document.getElementById("t-status");
+ if(v("t-hp"))return;
+ const data={"Name":v("t-name"),"Brand":v("t-brand"),"Email or WhatsApp":v("t-contact"),"What they sell":v("t-kind"),"Ads for":v("t-msg"),"Languages":v("t-lang"),
+  _subject:"Website: 2 sample ads for "+(v("t-brand")||"a brand"),_template:"table",_captcha:"false"};
+ if(v("t-contact").includes("@"))data._replyto=v("t-contact");
+ btn.disabled=true;btn.textContent="Sending...";
+ try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)!=="true")throw new Error(j.message||"send failed");
+  tf.querySelectorAll("label,.two,.sub").forEach(x=>x.hidden=true);btn.hidden=true;
+  document.getElementById("talk-h").textContent="Thank you";
+  st.innerHTML="We got your details. We will write to you soon.";st.style.fontSize="16px";
+ }catch(err){btn.disabled=false;btn.textContent="Send";
+  st.innerHTML='Could not send. Please write to <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>.';}
+});
+}
+</script>
 </body>
 </html>
